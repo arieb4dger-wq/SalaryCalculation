@@ -668,6 +668,13 @@ button:active:not(:disabled){transform:scale(.97)}
 @media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
 
 body.sumv #menu{display:none!important}
+
+/* ---- December reconciliation + KPI numbers: never clipped ---- */
+.rg>div{min-width:0}.rg .row{gap:10px}.rg .row>span:last-child{white-space:nowrap;text-align:right;flex:none}.rg .row>span:first-child{min-width:0}
+@media screen and (max-width:700px){.rg{grid-template-columns:minmax(0,1fr)!important;gap:0!important}.recon .rg .row,.rg .row{font-size:12.5px}}
+@media screen and (min-width:701px) and (max-width:1100px){.rg{gap:0 16px}.rg .row{font-size:12.5px}}
+@media screen and (min-width:1301px){.dkpi b,.dkpi.hl b{font-size:clamp(13px,1.25vw,19px)!important;white-space:nowrap}}
+@media screen and (min-width:561px){.cal{grid-template-columns:repeat(16,minmax(0,1fr))!important}.cal .d{min-width:0;overflow:hidden;padding-left:2px;padding-right:2px}}
 @page{size:A4 landscape;margin:0}
 @media print{
  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
@@ -692,6 +699,7 @@ body.sumv #menu{display:none!important}
  .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
  .slip .sig{margin-top:14px!important;font-size:14px!important}.slip .sig div{height:auto!important}
  .slip .note,.bill .note{margin-top:8px!important;font-size:11px!important}
+ [data-needrp]::before{content:'Rp '}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
@@ -722,9 +730,10 @@ html.pm .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
 html.pm .slip .sig{margin-top:14px!important;font-size:14px!important}
 html.pm .slip .sig div{height:auto!important}
 html.pm .slip .note,html.pm .bill .note{margin-top:8px!important;font-size:11px!important}
+html.pm [data-needrp]::before{content:'Rp '}
 html.pm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
-<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
+<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="printNow()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
 <div class="app">
 <div class="bkbar no-print" id="bkbar" style="display:none"><span><b id="bktxt"></b> Data hanya tersimpan di browser ini, jadi unduh cadangan agar tetap aman.</span><span><button class="b" onclick="exportBackup()">Unduh Cadangan</button><button class="b" onclick="snoozeBk()">Ingatkan 7 Hari Lagi</button></span></div>
@@ -1329,9 +1338,11 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
    S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height',(209*MM/z).toFixed(1)+'px')});
   H.classList.remove('pm')}
  function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
- function toLight(){if(on)return;on=true;saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
- function back(){if(!on)return;on=false;if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
- addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ function rp(){['n1','n2','n3','n4','nT'].forEach(i=>{const e=document.getElementById(i);if(e&&e.textContent.trim()&&!/Rp/.test(e.textContent))e.setAttribute('data-needrp','1')})}
+ function unrp(){document.querySelectorAll('[data-needrp]').forEach(e=>e.removeAttribute('data-needrp'))}
+ function toLight(){if(on)return;on=true;rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ window.printNow=function(){toLight();try{window.print()}finally{setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
  try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
 })();
 /* ===== Rev 2.0.0 UI layer ===== */
@@ -2089,6 +2100,13 @@ button:active:not(:disabled){transform:scale(.97)}
 @media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
 
 body.sumv #menu{display:none!important}
+
+/* ---- December reconciliation + KPI numbers: never clipped ---- */
+.rg>div{min-width:0}.rg .row{gap:10px}.rg .row>span:last-child{white-space:nowrap;text-align:right;flex:none}.rg .row>span:first-child{min-width:0}
+@media screen and (max-width:700px){.rg{grid-template-columns:minmax(0,1fr)!important;gap:0!important}.recon .rg .row,.rg .row{font-size:12.5px}}
+@media screen and (min-width:701px) and (max-width:1100px){.rg{gap:0 16px}.rg .row{font-size:12.5px}}
+@media screen and (min-width:1301px){.dkpi b,.dkpi.hl b{font-size:clamp(13px,1.25vw,19px)!important;white-space:nowrap}}
+@media screen and (min-width:561px){.cal{grid-template-columns:repeat(16,minmax(0,1fr))!important}.cal .d{min-width:0;overflow:hidden;padding-left:2px;padding-right:2px}}
 @page{size:A4 landscape;margin:0}
 @media print{
  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
@@ -2113,6 +2131,7 @@ body.sumv #menu{display:none!important}
  .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
  .slip .sig{margin-top:14px!important;font-size:14px!important}.slip .sig div{height:auto!important}
  .slip .note,.bill .note{margin-top:8px!important;font-size:11px!important}
+ [data-needrp]::before{content:'Rp '}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
@@ -2143,9 +2162,10 @@ html.pm .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
 html.pm .slip .sig{margin-top:14px!important;font-size:14px!important}
 html.pm .slip .sig div{height:auto!important}
 html.pm .slip .note,html.pm .bill .note{margin-top:8px!important;font-size:11px!important}
+html.pm [data-needrp]::before{content:'Rp '}
 html.pm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
-<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
+<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="printNow()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
 <div class="app">
 <div class="bkbar no-print" id="bkbar" style="display:none"><span><b id="bktxt"></b> Data is saved only in this browser, so download a backup to keep it safe.</span><span><button class="b" onclick="exportBackup()">Download Backup</button><button class="b" onclick="snoozeBk()">Remind Me in 7 Days</button></span></div>
@@ -2750,9 +2770,11 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
    S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height',(209*MM/z).toFixed(1)+'px')});
   H.classList.remove('pm')}
  function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
- function toLight(){if(on)return;on=true;saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
- function back(){if(!on)return;on=false;if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
- addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ function rp(){['n1','n2','n3','n4','nT'].forEach(i=>{const e=document.getElementById(i);if(e&&e.textContent.trim()&&!/Rp/.test(e.textContent))e.setAttribute('data-needrp','1')})}
+ function unrp(){document.querySelectorAll('[data-needrp]').forEach(e=>e.removeAttribute('data-needrp'))}
+ function toLight(){if(on)return;on=true;rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ window.printNow=function(){toLight();try{window.print()}finally{setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
  try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
 })();
 /* ===== Rev 2.0.0 UI layer ===== */
