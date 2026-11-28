@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a8a74"><title>Perhitungan Gaji Rev 2.0.0</title><style id="bootcss">html{background:#f2f5f6}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#0e1418}}html[data-theme=dark]{background:#0e1418}#boot{position:fixed;inset:0;display:grid;place-items:center}#boot i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 18px system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#5b97a4,#6b7cb3);animation:bp .9s ease-in-out infinite alternate}@keyframes bp{to{opacity:.5;transform:scale(.92)}}</style><script>try{var t=localStorage.getItem("sc_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body><div id="boot"><i>Rp</i></div>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a8a74"><title>Salary Calculation Rev 2.0.0</title><style id="bootcss">html{background:#f2f5f6}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#0e1418}}html[data-theme=dark]{background:#0e1418}#boot{position:fixed;inset:0;display:grid;place-items:center}#boot i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 18px system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#5b97a4,#6b7cb3);animation:bp .9s ease-in-out infinite alternate}@keyframes bp{to{opacity:.5;transform:scale(.92)}}</style><script>try{var t=localStorage.getItem("sc_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body><div id="boot"><i>Rp</i></div>
 <script type="text/plain" id="src-id"><!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0a8a74">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;"><title>Perhitungan Gaji Rev 2.0.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;"><title>Salary Calculation Rev 2.0.0</title>
 
 <style>
 :root{--card:#fff;--bg:#f2f5f6;--ink:#1e2a31;--onink:#fff;--hov:#000;--mut:#667780;--line:#e2e9ec;--acc:#4a7f8e;--soft:#edf2f4;--soft2:#f6f9fa;--track:#e4ebee;--good:#4c8a6a;--bad:#c4625c;--warn:#c48a45;--warn2:#a86f2c;--goodbg:#dcede3;--warnbg:#f8ead3;--goodbg2:#f1f8f4;--warnbg2:#fcf5ea;--badbg2:#fcf1f0;--goodbd:#c3dfce;--warnbd:#ecd5ad;--badbd:#efcbc8;--calon:#dbeaed;--cgross:#c5d5db;--cnet:#7fb1b8;--ctax:#e49c80;--ccut:#8e9ad6;--cloan:#e4c07c;--ccc:#b7a2dc;--coth:#ced9de;--cot:#9bcdc8;--sun:#e6b872;--shadow:rgba(40,70,85,.16);--g1:#4f858f;--g2:#4c74a0;--grad:linear-gradient(135deg,var(--g1),var(--g2));--hero:linear-gradient(125deg,#52888f 0%,#4f7ba3 58%,#6f78b0 100%);--font:"Plus Jakarta Sans","Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
@@ -666,8 +666,65 @@ button:active:not(:disabled){transform:scale(.97)}
 .step .pcw input:not([type=checkbox]):not([type=hidden]){padding-left:12px!important;padding-right:26px!important}
 
 @media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
+
+body.sumv #menu{display:none!important}
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+ body>header,.top,.topbar,.hero,.hint,.studio,.pvhead,.bkbar,#summary,#tabs,.tabs,.dock,.panel,.fin,.mpop,.menu,.aurora,.stepnav,.no-print,#boot,.toast,#dlg{display:none!important}
+ .app,.work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ .main,.preview,.pvscroll{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:297mm!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ .slip,.bill{display:block!important;box-sizing:border-box!important;transform:none!important;zoom:.7071;width:209mm!important;max-width:none!important;height:295mm!important;min-height:0!important;margin:0!important;padding:14mm 16mm 8mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important;column-count:1!important;font-size:14px!important;line-height:1.4;flex:none!important;break-inside:avoid;page-break-inside:avoid}
+ .bill{border-left:1px dashed #c9cdd0!important}
+ .slip>*,.bill>*{break-inside:avoid;page-break-inside:avoid}
+ .slip .kop,.bill .kop{padding:12px 20px!important}.slip .kop b,.bill .kop b{font-size:19px!important}
+ .slip h2,.bill h2{font-size:22px!important;margin:12px 0 8px!important}
+ .slip .id,.bill .id{margin-bottom:14px!important;font-size:14px!important}
+ .slip .two,.slip .tot,.bill .tot,.bill .two{grid-template-columns:1fr 1fr!important}
+ .slip .row,.bill .row{padding:4px 9px!important;font-size:14px!important}
+ .slip h4,.bill h4{font-size:12px!important}
+ .slip .tot>div,.bill .tot>div{font-size:14px!important}
+ .slip .net,.bill .net{margin-top:12px!important}.slip .net span:last-child,.bill .net span:last-child{font-size:26px!important}
+ .slip .ot{margin-top:12px!important;width:100%!important;table-layout:fixed}.slip .ot th,.slip .ot td{font-size:12px!important;padding:5px 2px!important;white-space:nowrap!important;overflow:hidden}.slip .ot th:first-child,.slip .ot td:first-child{white-space:normal!important}
+ .bill h4.sec{margin:16px 0 4px!important}
+ .slip .calh{margin:14px 0 6px!important}
+ .slip .cal{gap:2px!important;grid-template-columns:repeat(16,minmax(0,1fr))!important}.slip .d{font-size:11px!important;aspect-ratio:1.3!important;min-width:0!important;overflow:hidden}
+ .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
+ .slip .sig{margin-top:14px!important;font-size:14px!important}.slip .sig div{height:auto!important}
+ .slip .note,.bill .note{margin-top:8px!important;font-size:11px!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+html.pm body>header,html.pm .top,html.pm .topbar,html.pm .hero,html.pm .hint,html.pm .studio,html.pm .pvhead,html.pm .bkbar,html.pm #summary,html.pm #tabs,html.pm .tabs,html.pm .dock,html.pm .panel,html.pm .fin,html.pm .mpop,html.pm .menu,html.pm .aurora,html.pm .stepnav,html.pm .no-print,html.pm #boot,html.pm .toast,html.pm #dlg{display:none!important}
+html.pm .app,html.pm .work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+html.pm .main,html.pm .preview,html.pm .pvscroll{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:297mm!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+html.pm .slip,html.pm .bill{display:block!important;box-sizing:border-box!important;transform:none!important;zoom:.7071;width:209mm!important;max-width:none!important;height:295mm!important;min-height:0!important;margin:0!important;padding:14mm 16mm 8mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important;column-count:1!important;font-size:14px!important;line-height:1.4;flex:none!important;break-inside:avoid;page-break-inside:avoid}
+html.pm .bill{border-left:1px dashed #c9cdd0!important}
+html.pm .slip>*,html.pm .bill>*{break-inside:avoid;page-break-inside:avoid}
+html.pm .slip .kop,html.pm .bill .kop{padding:12px 20px!important}
+html.pm .slip .kop b,html.pm .bill .kop b{font-size:19px!important}
+html.pm .slip h2,html.pm .bill h2{font-size:22px!important;margin:12px 0 8px!important}
+html.pm .slip .id,html.pm .bill .id{margin-bottom:14px!important;font-size:14px!important}
+html.pm .slip .two,html.pm .slip .tot,html.pm .bill .tot,html.pm .bill .two{grid-template-columns:1fr 1fr!important}
+html.pm .slip .row,html.pm .bill .row{padding:4px 9px!important;font-size:14px!important}
+html.pm .slip h4,html.pm .bill h4{font-size:12px!important}
+html.pm .slip .tot>div,html.pm .bill .tot>div{font-size:14px!important}
+html.pm .slip .net,html.pm .bill .net{margin-top:12px!important}
+html.pm .slip .net span:last-child,html.pm .bill .net span:last-child{font-size:26px!important}
+html.pm .slip .ot{margin-top:12px!important;width:100%!important;table-layout:fixed}
+html.pm .slip .ot th,html.pm .slip .ot td{font-size:12px!important;padding:5px 2px!important;white-space:nowrap!important;overflow:hidden}
+html.pm .slip .ot th:first-child,html.pm .slip .ot td:first-child{white-space:normal!important}
+html.pm .bill h4.sec{margin:16px 0 4px!important}
+html.pm .slip .calh{margin:14px 0 6px!important}
+html.pm .slip .cal{gap:2px!important;grid-template-columns:repeat(16,minmax(0,1fr))!important}
+html.pm .slip .d{font-size:11px!important;aspect-ratio:1.3!important;min-width:0!important;overflow:hidden}
+html.pm .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
+html.pm .slip .sig{margin-top:14px!important;font-size:14px!important}
+html.pm .slip .sig div{height:auto!important}
+html.pm .slip .note,html.pm .bill .note{margin-top:8px!important;font-size:11px!important}
+html.pm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
-<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Perhitungan Gaji</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
+<header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
 <div class="app">
 <div class="bkbar no-print" id="bkbar" style="display:none"><span><b id="bktxt"></b> Data hanya tersimpan di browser ini, jadi unduh cadangan agar tetap aman.</span><span><button class="b" onclick="exportBackup()">Unduh Cadangan</button><button class="b" onclick="snoozeBk()">Ingatkan 7 Hari Lagi</button></span></div>
@@ -1098,11 +1155,11 @@ function xlsxBook(){const R=SUMROWS,KS=['gross','tax','net','left','cc','loan','
 function exportXLSX(){if(typeof XLSX==='undefined'){loadXLSX(exportXLSX);return}
  stash();renderSummary();if(!SUMROWS.length)return;const wb=XLSX.utils.book_new();
  xlsxBook().forEach(s=>{const ws=XLSX.utils.aoa_to_sheet(s.a);Object.keys(ws).forEach(k=>{if(k[0]!=='!'&&ws[k].t==='n')ws[k].z='#,##0'});ws['!cols']=[{wch:38},{wch:18},{wch:16},{wch:16},{wch:16},{wch:16},{wch:16},{wch:16},{wch:18},{wch:16},{wch:16}];XLSX.utils.book_append_sheet(wb,ws,s.n)});
- const nm='Perhitungan Gaji '+(anaKey==='-'?'Tanpa Periode':anaKey)+'.xlsx',mt='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+ const nm='Salary Calculation '+(anaKey==='-'?'Tanpa Periode':anaKey)+'.xlsx',mt='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
  if(XLSX.write)saveFile(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:mt}),nm,'Buku kerja Excel',mt,'.xlsx');else XLSX.writeFile(wb,nm)}
 function csvText(){const f=v=>Math.round(v||0);return['Periode','Penghasilan Bruto','Pajak','Penghasilan Bersih','Sisa Gaji','Kartu Kredit','Pinjaman Perusahaan','Potongan Lainnya','Pengeluaran Lainnya','Tabungan Aktual','Setelah Tabungan'].join(';')+'\n'+
  SUMROWS.map(r=>['"'+r.label.replace(/"/g,'""')+'"',...['gross','tax','net','left','cc','loan','cut','oth','sav','rem'].map(k=>f(r.calc[k]))].join(';')).join('\n')}
-function exportCSV(){stash();renderSummary();saveFile(new Blob(['\ufeff'+csvText()],{type:'text/csv'}),'Ringkasan Perhitungan Gaji '+(anaKey==='-'?'Tanpa Periode':anaKey)+'.csv','File CSV','text/csv','.csv')}
+function exportCSV(){stash();renderSummary();saveFile(new Blob(['\ufeff'+csvText()],{type:'text/csv'}),'Ringkasan Salary Calculation '+(anaKey==='-'?'Tanpa Periode':anaKey)+'.csv','File CSV','text/csv','.csv')}
 function fold(){document.querySelectorAll('.panel h3').forEach(h=>{const d=document.createElement('details'),s=document.createElement('summary');d.open=true;s.className='sh';s.textContent=h.textContent;d.appendChild(s);
  let n=h.nextElementSibling;while(n&&n.tagName!=='H3'&&!n.classList.contains('note')){const x=n.nextElementSibling;d.appendChild(n);n=x}h.replaceWith(d)})}
 function renderSummary(){
@@ -1144,7 +1201,7 @@ async function setSaveFolder(){if(!window.showDirectoryPicker){alert('Browser in
  catch(e){if(!(e&&e.name==='AbortError'))alert('Gagal memilih folder: '+(e.message||e))}}
 async function showSaveFolder(){let n='';try{const h=await idb('get');n=h?h.name:''}catch(e){}const el=$('savefolder');if(el)el.textContent=window.showSaveFilePicker?(n?'Folder simpan bawaan: '+n:'Folder simpan bawaan belum dipilih. Klik Atur Folder Simpan lalu pilih folder tujuan; ini hanya perlu dilakukan sekali.'):'Browser ini menyimpan file langsung ke folder Download. Gunakan Chrome atau Edge untuk memilih folder.'}
 async function exportBackup(){stash();const b=new Blob([JSON.stringify({app:'salary-calculation',v:2,state:ST8},null,1)],{type:'application/json'});
- if(await saveFile(b,'Cadangan Perhitungan Gaji.json','Cadangan JSON','application/json','.json')){try{localStorage.setItem(KEYBK,String(Date.now()))}catch(e){}bkCheck()}}
+ if(await saveFile(b,'Cadangan Salary Calculation.json','Cadangan JSON','application/json','.json')){try{localStorage.setItem(KEYBK,String(Date.now()))}catch(e){}bkCheck()}}
 function importBackup(file){const r=new FileReader();r.onload=async ev=>{try{const j=JSON.parse(ev.target.result),st=j.state||j;if(!st.sheets||!st.sheets.length)throw new Error('format tidak dikenali');
  if(!(await ask('Ganti semua lembar saat ini dengan '+st.sheets.length+' lembar dari file cadangan?')))return;
  ST8=st;if(!ST8.sheets.some(s=>s.id===ST8.active))ST8.active=ST8.sheets[0].id;resetForm();applySnap(cur().data);save();dirty=false;$('savemsg').textContent='✓ Cadangan dimuat dan disimpan di browser ini.';render();tabSig='';renderTabs();renderSummary()}catch(err){alert('Gagal membaca cadangan: '+err.message)}};r.readAsText(file)}
@@ -1263,6 +1320,20 @@ document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click
 (function(){const bt=document.getElementById('thm');if(!bt)return;const L={auto:'Tema: otomatis',dark:'Tema: gelap',light:'Tema: terang'};function cur(){return document.documentElement.getAttribute('data-theme')||'auto'}function lab(){const c=cur();bt.title=L[c];bt.setAttribute('aria-label',L[c]);bt.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+({dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'})[c]+'</svg>'}lab();bt.addEventListener('click',()=>{const n={auto:'dark',dark:'light',light:'auto'}[cur()];if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);try{if(n==='auto')localStorage.removeItem('sc_theme');else localStorage.setItem('sc_theme',n)}catch(e){}lab()})})();
 
 ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.dataset.r:undefined;if(r!==undefined&&TF[r])TF[r]='';const tt=e.target&&e.target.dataset?e.target.dataset.tr:undefined;if(tt){const q=tt.split(':');(TR[q[0]]=TR[q[0]]||['',''])[q[1]]=e.target.value}});
+
+(function(){let saved=null,on=false;const H=document.documentElement;
+ const MM=3.7795;
+ function fit(){H.classList.add('pm');
+  document.querySelectorAll('.slip,.bill').forEach(e=>{let z=0.7071,ok=false;const S=(k,v)=>e.style.setProperty(k,v,'important');
+   for(let i=0;i<40;i++){S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height','auto');if(e.scrollHeight<=209*MM/z-2){ok=true;break}z*=0.97}
+   S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height',(209*MM/z).toFixed(1)+'px')});
+  H.classList.remove('pm')}
+ function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
+ function toLight(){if(on)return;on=true;saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
+})();
 /* ===== Rev 2.0.0 UI layer ===== */
 (function(){
  const g=id=>document.getElementById(id),Q=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -2016,6 +2087,63 @@ button:active:not(:disabled){transform:scale(.97)}
 .step .pcw input:not([type=checkbox]):not([type=hidden]){padding-left:12px!important;padding-right:26px!important}
 
 @media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
+
+body.sumv #menu{display:none!important}
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+ body>header,.top,.topbar,.hero,.hint,.studio,.pvhead,.bkbar,#summary,#tabs,.tabs,.dock,.panel,.fin,.mpop,.menu,.aurora,.stepnav,.no-print,#boot,.toast,#dlg{display:none!important}
+ .app,.work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ .main,.preview,.pvscroll{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:297mm!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ .slip,.bill{display:block!important;box-sizing:border-box!important;transform:none!important;zoom:.7071;width:209mm!important;max-width:none!important;height:295mm!important;min-height:0!important;margin:0!important;padding:14mm 16mm 8mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important;column-count:1!important;font-size:14px!important;line-height:1.4;flex:none!important;break-inside:avoid;page-break-inside:avoid}
+ .bill{border-left:1px dashed #c9cdd0!important}
+ .slip>*,.bill>*{break-inside:avoid;page-break-inside:avoid}
+ .slip .kop,.bill .kop{padding:12px 20px!important}.slip .kop b,.bill .kop b{font-size:19px!important}
+ .slip h2,.bill h2{font-size:22px!important;margin:12px 0 8px!important}
+ .slip .id,.bill .id{margin-bottom:14px!important;font-size:14px!important}
+ .slip .two,.slip .tot,.bill .tot,.bill .two{grid-template-columns:1fr 1fr!important}
+ .slip .row,.bill .row{padding:4px 9px!important;font-size:14px!important}
+ .slip h4,.bill h4{font-size:12px!important}
+ .slip .tot>div,.bill .tot>div{font-size:14px!important}
+ .slip .net,.bill .net{margin-top:12px!important}.slip .net span:last-child,.bill .net span:last-child{font-size:26px!important}
+ .slip .ot{margin-top:12px!important;width:100%!important;table-layout:fixed}.slip .ot th,.slip .ot td{font-size:12px!important;padding:5px 2px!important;white-space:nowrap!important;overflow:hidden}.slip .ot th:first-child,.slip .ot td:first-child{white-space:normal!important}
+ .bill h4.sec{margin:16px 0 4px!important}
+ .slip .calh{margin:14px 0 6px!important}
+ .slip .cal{gap:2px!important;grid-template-columns:repeat(16,minmax(0,1fr))!important}.slip .d{font-size:11px!important;aspect-ratio:1.3!important;min-width:0!important;overflow:hidden}
+ .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
+ .slip .sig{margin-top:14px!important;font-size:14px!important}.slip .sig div{height:auto!important}
+ .slip .note,.bill .note{margin-top:8px!important;font-size:11px!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+html.pm body>header,html.pm .top,html.pm .topbar,html.pm .hero,html.pm .hint,html.pm .studio,html.pm .pvhead,html.pm .bkbar,html.pm #summary,html.pm #tabs,html.pm .tabs,html.pm .dock,html.pm .panel,html.pm .fin,html.pm .mpop,html.pm .menu,html.pm .aurora,html.pm .stepnav,html.pm .no-print,html.pm #boot,html.pm .toast,html.pm #dlg{display:none!important}
+html.pm .app,html.pm .work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+html.pm .main,html.pm .preview,html.pm .pvscroll{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:297mm!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+html.pm .slip,html.pm .bill{display:block!important;box-sizing:border-box!important;transform:none!important;zoom:.7071;width:209mm!important;max-width:none!important;height:295mm!important;min-height:0!important;margin:0!important;padding:14mm 16mm 8mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important;column-count:1!important;font-size:14px!important;line-height:1.4;flex:none!important;break-inside:avoid;page-break-inside:avoid}
+html.pm .bill{border-left:1px dashed #c9cdd0!important}
+html.pm .slip>*,html.pm .bill>*{break-inside:avoid;page-break-inside:avoid}
+html.pm .slip .kop,html.pm .bill .kop{padding:12px 20px!important}
+html.pm .slip .kop b,html.pm .bill .kop b{font-size:19px!important}
+html.pm .slip h2,html.pm .bill h2{font-size:22px!important;margin:12px 0 8px!important}
+html.pm .slip .id,html.pm .bill .id{margin-bottom:14px!important;font-size:14px!important}
+html.pm .slip .two,html.pm .slip .tot,html.pm .bill .tot,html.pm .bill .two{grid-template-columns:1fr 1fr!important}
+html.pm .slip .row,html.pm .bill .row{padding:4px 9px!important;font-size:14px!important}
+html.pm .slip h4,html.pm .bill h4{font-size:12px!important}
+html.pm .slip .tot>div,html.pm .bill .tot>div{font-size:14px!important}
+html.pm .slip .net,html.pm .bill .net{margin-top:12px!important}
+html.pm .slip .net span:last-child,html.pm .bill .net span:last-child{font-size:26px!important}
+html.pm .slip .ot{margin-top:12px!important;width:100%!important;table-layout:fixed}
+html.pm .slip .ot th,html.pm .slip .ot td{font-size:12px!important;padding:5px 2px!important;white-space:nowrap!important;overflow:hidden}
+html.pm .slip .ot th:first-child,html.pm .slip .ot td:first-child{white-space:normal!important}
+html.pm .bill h4.sec{margin:16px 0 4px!important}
+html.pm .slip .calh{margin:14px 0 6px!important}
+html.pm .slip .cal{gap:2px!important;grid-template-columns:repeat(16,minmax(0,1fr))!important}
+html.pm .slip .d{font-size:11px!important;aspect-ratio:1.3!important;min-width:0!important;overflow:hidden}
+html.pm .slip .calleg{font-size:10px!important;gap:3px 10px;flex-wrap:wrap}
+html.pm .slip .sig{margin-top:14px!important;font-size:14px!important}
+html.pm .slip .sig div{height:auto!important}
+html.pm .slip .note,html.pm .bill .note{margin-top:8px!important;font-size:11px!important}
+html.pm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
@@ -2613,6 +2741,20 @@ document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click
 (function(){const bt=document.getElementById('thm');if(!bt)return;const L={auto:'Theme: auto',dark:'Theme: dark',light:'Theme: light'};function cur(){return document.documentElement.getAttribute('data-theme')||'auto'}function lab(){const c=cur();bt.title=L[c];bt.setAttribute('aria-label',L[c]);bt.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+({dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'})[c]+'</svg>'}lab();bt.addEventListener('click',()=>{const n={auto:'dark',dark:'light',light:'auto'}[cur()];if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);try{if(n==='auto')localStorage.removeItem('sc_theme');else localStorage.setItem('sc_theme',n)}catch(e){}lab()})})();
 
 ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.dataset.r:undefined;if(r!==undefined&&TF[r])TF[r]='';const tt=e.target&&e.target.dataset?e.target.dataset.tr:undefined;if(tt){const q=tt.split(':');(TR[q[0]]=TR[q[0]]||['',''])[q[1]]=e.target.value}});
+
+(function(){let saved=null,on=false;const H=document.documentElement;
+ const MM=3.7795;
+ function fit(){H.classList.add('pm');
+  document.querySelectorAll('.slip,.bill').forEach(e=>{let z=0.7071,ok=false;const S=(k,v)=>e.style.setProperty(k,v,'important');
+   for(let i=0;i<40;i++){S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height','auto');if(e.scrollHeight<=209*MM/z-2){ok=true;break}z*=0.97}
+   S('zoom',z.toFixed(4));S('width',(148.5*MM/z).toFixed(1)+'px');S('height',(209*MM/z).toFixed(1)+'px')});
+  H.classList.remove('pm')}
+ function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
+ function toLight(){if(on)return;on=true;saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
+})();
 /* ===== Rev 2.0.0 UI layer ===== */
 (function(){
  const g=id=>document.getElementById(id),Q=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -2700,5 +2842,5 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
  place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place))})();
 <@@/script></body></html>
 </script>
-<script>(function(){var l='id';try{if(localStorage.getItem('sc_lang')==='en')l='en'}catch(e){}['boot','bootcss'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});var h=document.getElementById('src-'+l).textContent.split('<@@/script').join('</script').split('<@@!--').join('<!--');document.open();document.write(h);document.close();document.title=(l==='en'?'Salary Calculation':'Perhitungan Gaji')+' Rev 2.0.0'})();</script>
+<script>(function(){var l='id';try{if(localStorage.getItem('sc_lang')==='en')l='en'}catch(e){}['boot','bootcss'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});var h=document.getElementById('src-'+l).textContent.split('<@@/script').join('</script').split('<@@!--').join('<!--');document.open();document.write(h);document.close();document.title=(l==='en'?'Salary Calculation':'Salary Calculation')+' Rev 2.0.0'})();</script>
 </body></html>
