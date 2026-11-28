@@ -613,6 +613,24 @@ button:active:not(:disabled){transform:scale(.97)}
 @media screen and (max-width:560px){.top .sav{flex:none;white-space:nowrap}.top-r{min-width:0}}
 @media screen and (max-width:374px){.langsw button{padding:7px 7px}.top .sav{padding:0 9px}.top-r{gap:4px}}
 @media screen and (max-width:900px){.tabs{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}}
+
+/* ---- phone: money fields never clip (credit, expenses, usage, installments) ---- */
+@media screen and (max-width:560px){
+ .step .cr{grid-template-columns:minmax(0,1fr) minmax(112px,40%) 28px;gap:8px 6px}.step .cr .cm{grid-column:1/3}
+ .step .ur{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 26px;gap:6px}
+ .step .er{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 26px;gap:6px}
+ .step .pr{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 24px}
+ .step .rp input{padding-left:28px!important;padding-right:6px!important;font-size:14px!important;letter-spacing:-.2px;min-width:0}
+ .step .rp::before{left:8px;font-size:11px}
+ .step .ib .rp input{padding-left:13px!important}
+ .step .cn,.step .un,.step .en,.step .pn{font-size:14px!important;min-width:0;text-overflow:ellipsis}
+ .step .sgrow:has(#ccl){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+ .step .sgrow:has(#ccl) #ccl{grid-column:1/-1;font-size:13px!important;order:2}
+ .step .sgrow:has(#ccl) b{white-space:nowrap}
+ .step .ib{display:flex!important;flex-wrap:wrap;gap:6px}.step .ib .seg{flex:1 1 100%}.step .ib>.rp,.step .ib>.pcw{flex:1 1 100%;width:100%;min-width:0}
+ .step .sgrow:has(#ccl) #ccl{min-width:0}
+ .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
+}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Perhitungan Gaji</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
@@ -1910,6 +1928,24 @@ button:active:not(:disabled){transform:scale(.97)}
 @media screen and (max-width:560px){.top .sav{flex:none;white-space:nowrap}.top-r{min-width:0}}
 @media screen and (max-width:374px){.langsw button{padding:7px 7px}.top .sav{padding:0 9px}.top-r{gap:4px}}
 @media screen and (max-width:900px){.tabs{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}}
+
+/* ---- phone: money fields never clip (credit, expenses, usage, installments) ---- */
+@media screen and (max-width:560px){
+ .step .cr{grid-template-columns:minmax(0,1fr) minmax(112px,40%) 28px;gap:8px 6px}.step .cr .cm{grid-column:1/3}
+ .step .ur{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 26px;gap:6px}
+ .step .er{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 26px;gap:6px}
+ .step .pr{grid-template-columns:minmax(0,1fr) minmax(112px,42%) 24px}
+ .step .rp input{padding-left:28px!important;padding-right:6px!important;font-size:14px!important;letter-spacing:-.2px;min-width:0}
+ .step .rp::before{left:8px;font-size:11px}
+ .step .ib .rp input{padding-left:13px!important}
+ .step .cn,.step .un,.step .en,.step .pn{font-size:14px!important;min-width:0;text-overflow:ellipsis}
+ .step .sgrow:has(#ccl){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+ .step .sgrow:has(#ccl) #ccl{grid-column:1/-1;font-size:13px!important;order:2}
+ .step .sgrow:has(#ccl) b{white-space:nowrap}
+ .step .ib{display:flex!important;flex-wrap:wrap;gap:6px}.step .ib .seg{flex:1 1 100%}.step .ib>.rp,.step .ib>.pcw{flex:1 1 100%;width:100%;min-width:0}
+ .step .sgrow:has(#ccl) #ccl{min-width:0}
+ .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
+}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
