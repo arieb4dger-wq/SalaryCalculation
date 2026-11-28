@@ -674,7 +674,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <tr><td>Jam</td><td id="h1"></td><td id="h2"></td><td id="h3"></td><td id="h4"></td><td></td></tr>
 <tr><td>Jam Setara</td><td id="e1"></td><td id="e2"></td><td id="e3"></td><td id="e4"></td><td id="eT"></td></tr>
 <tr><td>Jumlah</td><td id="n1"></td><td id="n2"></td><td id="n3"></td><td id="n4"></td><td id="nT"></td></tr></table>
-<div id="calbox"><div class="calh">Kalender Kehadiran</div><div class="cal" id="cal"></div><div class="calleg"><span><u class="c-on"></u>Hari Kerja</span><span><u class="c-ot"></u>Lembur Hari Kerja</span><span><u class="c-off"></u>Hari Libur</span></div></div>
+<div id="calbox"><div class="calh">Kalender Kehadiran</div><div class="cal" id="cal"></div><div class="calleg"><span><u class="c-on"></u>Hari Kerja (On-Day, Acting, Training)</span><span><u class="c-off"></u>Hari Libur (Off-Day, Training Off-Day)</span><span><u style="border:1px solid var(--line)"></u>Off-Day CTO (tanpa warna)</span></div></div>
 <div class="sig"><div>Diterima oleh,<br><br><br><br>(<span id="o_nama2">__________</span>)</div><div>Disetujui oleh,<br><br><br><br>(__________)</div></div>
 <div class="note">Dokumen ini dibuat otomatis dan bersifat rahasia.</div>
 </div>
@@ -707,14 +707,15 @@ const DEF=[[null, null, null, null], [null, null, null, null], [null, null, null
 function compute(p){
  const basic=p.basic+(p.incr||0), fal=basic*p.fal/100, base=basic+fal;
  let H=0,I=0,J=0,K=0,hal=0;
- p.rows.forEach(r=>{
+ p.rows.forEach((r,ri)=>{
   const [D,E,F,G]=r; const has=v=>v!==null&&v!==''&&!isNaN(v);
   if(has(F))hal++; if(has(G))hal++;
   r.calc=[null,null,null,null];r.t='';r.h=null;
   if(has(E)||has(G)){const j=has(E)?+E:+G;
-   r.t=j>7?'ot':'on';r.h=j;if(j>7){r.calc[0]=1;r.calc[1]=j-8}else r.calc[0]=0}
+   r.t='on';r.h=j;if(j>7){r.calc[0]=1;r.calc[1]=j-8}else r.calc[0]=0}
   else if(has(D)||has(F)){const j=has(D)?+D:+F;r.t='off';r.h=j;
    if(j>7){r.calc[1]=7;r.calc[2]=1;r.calc[3]=j-8}else r.calc[1]=j}
+  {const f=p.flags&&p.flags[ri];if(f)r.t=f}
   H+=r.calc[0]||0;I+=r.calc[1]||0;J+=r.calc[2]||0;K+=r.calc[3]||0;
  });
  const eq=[H*1.5,I*2,J*3,K*4], nom=eq.map(h=>base/173*h), lembur=nom.reduce((a,b)=>a+b,0);
@@ -728,19 +729,22 @@ function compute(p){
  const totDed=dedList.reduce((a,b)=>a+b[1],0);
  return {basic,fal,lembur,halAmt,acting,training,bonus,bonusPct,gross,ter,rate,tax,mode:(p.taxOverride!=null?'rec':'ter'),dedList,totDed,net:gross-totDed,H,I,J,K,eq,nom,days:p.rows.map(r=>({t:r.t,h:r.h}))};
 }
+let TF=[];
+const ATT_ON=[1001,1002,1005,1007,1105],ATT_OFF=[2001,2002,2005,2007,2105];
 function mapAttendance(src){
- const rows=Array.from({length:31},()=>[null,null,null,null]);let c95=0,c2105=0;
+ const rows=Array.from({length:31},()=>[null,null,null,null]);let c95=0,c2105=0;const flags=Array(31).fill('');
  src.forEach(s=>{
   if(s.m===''||s.m==null)return;
   const d=parseInt(String(s.m).split('/')[0])||0; if(d<1||d>31)return;
   const k=parseInt(s.o)||0, q=parseFloat(s.q), j=isNaN(q)?0:q, r=rows[d-1];
+  if(ATT_ON.includes(k))flags[d-1]='on';else if(ATT_OFF.includes(k)&&!flags[d-1])flags[d-1]='off';
   if(k===1001){if(j===9.5){r[3]=7;c95++}else r[3]=j}
   else if(k===2001)r[2]=j;
   else if(k===1002||k===1005||k===1007)r[1]=j;
   else if(k===2002||k===2005||k===2007)r[0]=j;
   else if(k===2105)c2105++;
  });
- return {rows,c95,c2105};
+ return {rows,c95,c2105,flags};
 }
 function derivePeriod(src){for(const s of src){const p=String(s.m||'').split('/');if(p.length>=3){const mo=parseInt(p[1]);let y=parseInt(p[2]);if(mo>=1&&mo<=12&&y){if(y<100)y+=2000;return{mo,y}}}}return null}
 function monthIdx(s){const m=/^(\d{4})-(\d{2})$/.exec(s||'');return m?(+m[1])*12+(+m[2])-1:null}
@@ -775,7 +779,7 @@ function renderFlow(c,z,p){const sum=a=>a.reduce((s,x)=>s+x.v,0);
  $('fl_sum').textContent=z.left<0?'Pengeluaran melebihi penghasilan bersih sebesar '+rp(-z.left):'Dari penghasilan bruto sebesar '+rp(c.gross)}
 function renderCal(c){const mm=parseInt($('tsm').value),yy=parseInt($('tsy').value),dim=(mm&&yy)?new Date(yy,mm,0).getDate():31;
  $('calbox').style.display=c.days.some(d=>d.t)?'':'none';
- $('cal').innerHTML=c.days.slice(0,dim).map((d,i)=>'<div class="d'+(d.t?' c-'+d.t:'')+'"><small>'+(i+1)+'</small><b>'+(d.t?d.h:'')+'</b></div>').join('')}
+ $('cal').innerHTML=c.days.slice(0,dim).map((d,i)=>'<div class="d'+(d.t?' c-'+d.t:'')+'"><small>'+(i+1)+'</small><b>'+(d.t&&d.h!=null?d.h:'')+'</b></div>').join('')}
 function stLabel(v){return String(v||'').replace(/^(TK|K)(I?)(\d)$/,(m,a,i,d)=>a+'/'+(i?'I/':'')+d)}
 function line(l,v){return '<div class="row"><span>'+esc(l)+'</span><span>'+rp(v)+'</span></div>'}
 function tsText(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);return m?BLN[m-1]+(y?' '+y:''):'-'}
@@ -783,7 +787,7 @@ function updatePer(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value)
 function render(){syncModes();updatePer();renderTabs();
  const rows=DEF.map(()=>[null,null,null,null]);
  ts.querySelectorAll('input').forEach(e=>{rows[e.dataset.r][e.dataset.c]=e.value===''?null:+e.value});
- const p={rows,st:$('st').value,basic:num('basic'),incr:effIncr(num('basic'),num('incr'),num('incp'),modeOf('incm','rp')),incfrom:$('incfrom').value,fal:num('fal'),halp:num('halp'),arate:num('arate'),adays:num('adays'),tdays:num('tdays'),bonus:modeOf('bonm','pct')==='pct'?num('bonus'):0,bonusAmt:modeOf('bonm','pct')==='rp'?num('bonr'):0,thr:num('thr'),meu:num('meu'),la:num('la'),cuts:dedData('cuts'),loans:dedData('lns')};
+ const p={rows,flags:TF,st:$('st').value,basic:num('basic'),incr:effIncr(num('basic'),num('incr'),num('incp'),modeOf('incm','rp')),incfrom:$('incfrom').value,fal:num('fal'),halp:num('halp'),arate:num('arate'),adays:num('adays'),tdays:num('tdays'),bonus:modeOf('bonm','pct')==='pct'?num('bonus'):0,bonusAmt:modeOf('bonm','pct')==='rp'?num('bonr'):0,thr:num('thr'),meu:num('meu'),la:num('la'),cuts:dedData('cuts'),loans:dedData('lns')};
  let c;
  const salaryNow=salaryPeriodFromTimesheet($('tsm').value,$('tsy').value);
  let retro={amount:0,months:[],label:''};
@@ -840,7 +844,7 @@ $('fi').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
   const m=mapAttendance(src),pd=derivePeriod(src);
   if(pd){$('tsm').value=pd.mo;$('tsy').value=pd.y}
   ts.querySelectorAll('input').forEach(i=>{const v=m.rows[i.dataset.r][i.dataset.c];i.value=v===null?'':v});
-  $('adays').value=m.c95;$('tdays').value=m.c2105;
+  TF=m.flags;$('adays').value=m.c95;$('tdays').value=m.c2105;
   let del=0;if(pd){const pm2=pd.y*12+pd.mo;document.querySelectorAll('#cil .cr').forEach(r=>{const e=monthIdx(r.querySelector('.cm').value);if(e!==null&&e<pm2){r.remove();del++}})}
   $('savemsg').textContent=del?del+' cicilan yang sudah berakhir dihapus otomatis. Klik Simpan Data untuk menyimpan perubahan.':'';render();
   }catch(err){alert('Gagal membaca file: '+err.message)}e.target.value=''};rd.readAsArrayBuffer(f)});
@@ -890,7 +894,7 @@ function modeOf(id,d){return $(id).value||d}
 function effIncr(b,r,p,m){return m==='pct'?Math.ceil((b||0)*(p||0)/100/1000-1e-9)*1000:(r||0)}
 function syncModes(){[['incm','rp','incrw','incpw'],['bonm','pct','bonrw','bonpw']].forEach(([id,d,rw,pw])=>{const m=modeOf(id,d);$(rw).hidden=m!=='rp';$(pw).hidden=m!=='pct';document.querySelectorAll('.seg[data-for="'+id+'"] button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.seg button');if(!b)return;const id=b.parentNode.dataset.for;$(id).value=b.dataset.m;$(id).dispatchEvent(new Event('input',{bubbles:true}))});
-function collect(){const o={};KEEP.forEach(i=>o[i]=$(i).classList.contains('mny')?parse($(i)):$(i).value);o.cil=cilData();o.cuts=dedData('cuts');o.lns=dedData('lns');o.ex=exData();o.ccl=$('ccl').value;o.ts=[...ts.querySelectorAll('input')].map(e=>e.value);o.use=[useData(0),useData(1)];o.calc=LAST;return o}
+function collect(){const o={};KEEP.forEach(i=>o[i]=$(i).classList.contains('mny')?parse($(i)):$(i).value);o.cil=cilData();o.cuts=dedData('cuts');o.lns=dedData('lns');o.ex=exData();o.ccl=$('ccl').value;o.ts=[...ts.querySelectorAll('input')].map(e=>e.value);o.use=[useData(0),useData(1)];o.tf=TF.slice();o.calc=LAST;return o}
 function normSnap(o){o=o||{};const n={...o};
  if(o.incr===undefined&&o.inc!==undefined)n.incr=Math.round((parseFloat(o.basic)||0)*(parseFloat(o.inc)||0)/100);
  n.cuts=o.cuts||[['BPJS','bpjs'],['JHT','jht'],['TKJP','tkjp'],['Potongan','ded'],['Lainnya','sp']].filter(([,k])=>parseFloat(o[k])>0).map(([k,key])=>({k,v:parseFloat(o[key])}));
@@ -898,8 +902,8 @@ function normSnap(o){o=o||{};const n={...o};
  const old={xsp:'Cadangan',xemas:'Cicilan Emas',xrumah:'Cicilan Rumah',xmobil:'Cicilan Mobil',xexp:'Pengeluaran',xexpr:'Pengeluaran Rumah Tangga',xbayi:'Pengeluaran Anak'};
  n.ex=Array.isArray(o.ex)?o.ex.map(d=>({n:TC[d.n]||d.n,a:d.a})):(Object.keys(old).some(k=>o[k]!==undefined)?Object.keys(old).map(k=>({n:old[k],a:parseFloat(o[k])||0})):null);
  n.ccl=o.ccl?(TC[o.ccl]||o.ccl):'';n.cil=o.cil||[];n.ts=o.ts||[];n.use=o.use||[[],[]];return n}
-function resetForm(){document.querySelectorAll('.panel input,.panel select,.fin input').forEach(e=>{if(e.type!=='file')e.value=''});initFin();$('fal').value=17;$('halp').value=30;$('st').value='TK0'}
-function applySnap(o){if(!o)return;const n=normSnap(o);
+function resetForm(){TF=[];document.querySelectorAll('.panel input,.panel select,.fin input').forEach(e=>{if(e.type!=='file')e.value=''});initFin();$('fal').value=17;$('halp').value=30;$('st').value='TK0'}
+function applySnap(o){if(!o)return;const n=normSnap(o);TF=(n.tf||[]).slice();
  KEEP.forEach(i=>{if(n[i]!==undefined)$(i).value=$(i).classList.contains('mny')?fmtNum(n[i]):n[i]});
  if(n.ccl)$('ccl').value=n.ccl;
  n.cuts.forEach(d=>addDed('cuts',d));n.lns.forEach(d=>addDed('lns',d));
@@ -923,7 +927,7 @@ function switchTo(id){if(id===ST8.active){if(sumView){hideSummary();renderTabs()
  stash();ST8.active=id;hideSummary();resetForm();applySnap(cur().data);
  $('savemsg').textContent=dirty?'Ada perubahan yang belum disimpan (Ctrl + S).':'';render();renderTabs();window.scrollTo(0,0)}
 function addSheet(){stash();const base=collect(),d={...base};
- d.ts=[];['adays','tdays','bonus','bonr','thr','meu','la','sav'].forEach(k=>d[k]='');d.use=[[],[]];d.calc=null;
+ d.ts=[];d.tf=[];['adays','tdays','bonus','bonr','thr','meu','la','sav'].forEach(k=>d[k]='');d.use=[[],[]];d.calc=null;
  const mm=parseInt(base.tsm),yy=parseInt(base.tsy);
  if(mm){d.tsm=String(mm%12+1);if(yy)d.tsy=String(mm===12?yy+1:yy)}
  // Jika sheet sebelumnya memiliki kenaikan basic (%), bulan berikutnya otomatis
@@ -941,7 +945,7 @@ async function deleteSheet(id){const i=ST8.sheets.findIndex(s=>s.id===id);if(i<0
  dirty=true;$('savemsg').textContent='Ada perubahan yang belum disimpan (Ctrl + S).';tabSig='';renderTabs();if(sumView)renderSummary()}
 function pFromSnap(n){const g=k=>parseFloat(n[k])||0;
  const rows=Array.from({length:31},(_,i)=>[0,1,2,3].map(k=>{const v=n.ts[i*4+k];return(v===''||v==null)?null:+v}));
- return{rows,st:n.st||'TK0',basic:g('basic'),incr:effIncr(g('basic'),g('incr'),g('incp'),n.incm||'rp'),fal:g('fal'),halp:g('halp'),arate:g('arate'),adays:g('adays'),tdays:g('tdays'),bonus:(n.bonm||'pct')==='pct'?g('bonus'):0,bonusAmt:(n.bonm||'pct')==='rp'?g('bonr'):0,thr:g('thr'),meu:g('meu'),la:g('la'),cuts:n.cuts,loans:n.lns}}
+ return{rows,flags:n.tf||[],st:n.st||'TK0',basic:g('basic'),incr:effIncr(g('basic'),g('incr'),g('incp'),n.incm||'rp'),fal:g('fal'),halp:g('halp'),arate:g('arate'),adays:g('adays'),tdays:g('tdays'),bonus:(n.bonm||'pct')==='pct'?g('bonus'):0,bonusAmt:(n.bonm||'pct')==='rp'?g('bonr'):0,thr:g('thr'),meu:g('meu'),la:g('la'),cuts:n.cuts,loans:n.lns}}
 
 function salaryPeriodFromTimesheet(mm,yy){
  const m=parseInt(mm),y=parseInt(yy);
@@ -1200,6 +1204,8 @@ if(!window.showSaveFilePicker)document.documentElement.classList.add('nofp');
  window.ask=m=>open(m,{});window.askText=(m,d)=>open(m,{input:d||''});window.alert=m=>{open(String(m),{alert:1})}})();
 document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;if(b.classList.contains('on'))return;try{if(typeof saveData==='function')saveData()}catch(e){}try{localStorage.setItem('sc_lang',l)}catch(e){}location.reload()}));
 (function(){const bt=document.getElementById('thm');if(!bt)return;const L={auto:'Tema: otomatis',dark:'Tema: gelap',light:'Tema: terang'};function cur(){return document.documentElement.getAttribute('data-theme')||'auto'}function lab(){const c=cur();bt.title=L[c];bt.setAttribute('aria-label',L[c]);bt.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+({dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'})[c]+'</svg>'}lab();bt.addEventListener('click',()=>{const n={auto:'dark',dark:'light',light:'auto'}[cur()];if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);try{if(n==='auto')localStorage.removeItem('sc_theme');else localStorage.setItem('sc_theme',n)}catch(e){}lab()})})();
+
+ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.dataset.r:undefined;if(r!==undefined&&TF[r])TF[r]=''});
 /* ===== Rev 2.0.0 UI layer ===== */
 (function(){
  const g=id=>document.getElementById(id),Q=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -1961,7 +1967,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <tr><td>Hours</td><td id="h1"></td><td id="h2"></td><td id="h3"></td><td id="h4"></td><td></td></tr>
 <tr><td>Equivalent Hours</td><td id="e1"></td><td id="e2"></td><td id="e3"></td><td id="e4"></td><td id="eT"></td></tr>
 <tr><td>Amount</td><td id="n1"></td><td id="n2"></td><td id="n3"></td><td id="n4"></td><td id="nT"></td></tr></table>
-<div id="calbox"><div class="calh">Attendance Calendar</div><div class="cal" id="cal"></div><div class="calleg"><span><u class="c-on"></u>On-Day</span><span><u class="c-ot"></u>On-Day Overtime</span><span><u class="c-off"></u>Off-Day</span></div></div>
+<div id="calbox"><div class="calh">Attendance Calendar</div><div class="cal" id="cal"></div><div class="calleg"><span><u class="c-on"></u>On-Day (incl. Acting, Training)</span><span><u class="c-off"></u>Off-Day (incl. Training Off-Day)</span><span><u style="border:1px solid var(--line)"></u>Off-Day CTO (no colour)</span></div></div>
 <div class="sig"><div>Received by,<br><br><br><br>(<span id="o_nama2">__________</span>)</div><div>Approved by,<br><br><br><br>(__________)</div></div>
 <div class="note">This document is generated automatically and is confidential.</div>
 </div>
@@ -1994,14 +2000,15 @@ const DEF=[[null, null, null, null], [null, null, null, null], [null, null, null
 function compute(p){
  const basic=p.basic+(p.incr||0), fal=basic*p.fal/100, base=basic+fal;
  let H=0,I=0,J=0,K=0,hal=0;
- p.rows.forEach(r=>{
+ p.rows.forEach((r,ri)=>{
   const [D,E,F,G]=r; const has=v=>v!==null&&v!==''&&!isNaN(v);
   if(has(F))hal++; if(has(G))hal++;
   r.calc=[null,null,null,null];r.t='';r.h=null;
   if(has(E)||has(G)){const j=has(E)?+E:+G;
-   r.t=j>7?'ot':'on';r.h=j;if(j>7){r.calc[0]=1;r.calc[1]=j-8}else r.calc[0]=0}
+   r.t='on';r.h=j;if(j>7){r.calc[0]=1;r.calc[1]=j-8}else r.calc[0]=0}
   else if(has(D)||has(F)){const j=has(D)?+D:+F;r.t='off';r.h=j;
    if(j>7){r.calc[1]=7;r.calc[2]=1;r.calc[3]=j-8}else r.calc[1]=j}
+  {const f=p.flags&&p.flags[ri];if(f)r.t=f}
   H+=r.calc[0]||0;I+=r.calc[1]||0;J+=r.calc[2]||0;K+=r.calc[3]||0;
  });
  const eq=[H*1.5,I*2,J*3,K*4], nom=eq.map(h=>base/173*h), lembur=nom.reduce((a,b)=>a+b,0);
@@ -2015,19 +2022,22 @@ function compute(p){
  const totDed=dedList.reduce((a,b)=>a+b[1],0);
  return {basic,fal,lembur,halAmt,acting,training,bonus,bonusPct,gross,ter,rate,tax,mode:(p.taxOverride!=null?'rec':'ter'),dedList,totDed,net:gross-totDed,H,I,J,K,eq,nom,days:p.rows.map(r=>({t:r.t,h:r.h}))};
 }
+let TF=[];
+const ATT_ON=[1001,1002,1005,1007,1105],ATT_OFF=[2001,2002,2005,2007,2105];
 function mapAttendance(src){
- const rows=Array.from({length:31},()=>[null,null,null,null]);let c95=0,c2105=0;
+ const rows=Array.from({length:31},()=>[null,null,null,null]);let c95=0,c2105=0;const flags=Array(31).fill('');
  src.forEach(s=>{
   if(s.m===''||s.m==null)return;
   const d=parseInt(String(s.m).split('/')[0])||0; if(d<1||d>31)return;
   const k=parseInt(s.o)||0, q=parseFloat(s.q), j=isNaN(q)?0:q, r=rows[d-1];
+  if(ATT_ON.includes(k))flags[d-1]='on';else if(ATT_OFF.includes(k)&&!flags[d-1])flags[d-1]='off';
   if(k===1001){if(j===9.5){r[3]=7;c95++}else r[3]=j}
   else if(k===2001)r[2]=j;
   else if(k===1002||k===1005||k===1007)r[1]=j;
   else if(k===2002||k===2005||k===2007)r[0]=j;
   else if(k===2105)c2105++;
  });
- return {rows,c95,c2105};
+ return {rows,c95,c2105,flags};
 }
 function derivePeriod(src){for(const s of src){const p=String(s.m||'').split('/');if(p.length>=3){const mo=parseInt(p[1]);let y=parseInt(p[2]);if(mo>=1&&mo<=12&&y){if(y<100)y+=2000;return{mo,y}}}}return null}
 function monthIdx(s){const m=/^(\d{4})-(\d{2})$/.exec(s||'');return m?(+m[1])*12+(+m[2])-1:null}
@@ -2062,7 +2072,7 @@ function renderFlow(c,z,p){const sum=a=>a.reduce((s,x)=>s+x.v,0);
  $('fl_sum').textContent=z.left<0?'Expenses exceed net income by '+rp(-z.left):'From gross income of '+rp(c.gross)}
 function renderCal(c){const mm=parseInt($('tsm').value),yy=parseInt($('tsy').value),dim=(mm&&yy)?new Date(yy,mm,0).getDate():31;
  $('calbox').style.display=c.days.some(d=>d.t)?'':'none';
- $('cal').innerHTML=c.days.slice(0,dim).map((d,i)=>'<div class="d'+(d.t?' c-'+d.t:'')+'"><small>'+(i+1)+'</small><b>'+(d.t?d.h:'')+'</b></div>').join('')}
+ $('cal').innerHTML=c.days.slice(0,dim).map((d,i)=>'<div class="d'+(d.t?' c-'+d.t:'')+'"><small>'+(i+1)+'</small><b>'+(d.t&&d.h!=null?d.h:'')+'</b></div>').join('')}
 function stLabel(v){return String(v||'').replace(/^(TK|K)(I?)(\d)$/,(m,a,i,d)=>a+'/'+(i?'I/':'')+d)}
 function line(l,v){return '<div class="row"><span>'+esc(l)+'</span><span>'+rp(v)+'</span></div>'}
 function tsText(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);return m?BLN[m-1]+(y?' '+y:''):'-'}
@@ -2070,7 +2080,7 @@ function updatePer(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value)
 function render(){syncModes();updatePer();renderTabs();
  const rows=DEF.map(()=>[null,null,null,null]);
  ts.querySelectorAll('input').forEach(e=>{rows[e.dataset.r][e.dataset.c]=e.value===''?null:+e.value});
- const p={rows,st:$('st').value,basic:num('basic'),incr:effIncr(num('basic'),num('incr'),num('incp'),modeOf('incm','rp')),incfrom:$('incfrom').value,fal:num('fal'),halp:num('halp'),arate:num('arate'),adays:num('adays'),tdays:num('tdays'),bonus:modeOf('bonm','pct')==='pct'?num('bonus'):0,bonusAmt:modeOf('bonm','pct')==='rp'?num('bonr'):0,thr:num('thr'),meu:num('meu'),la:num('la'),cuts:dedData('cuts'),loans:dedData('lns')};
+ const p={rows,flags:TF,st:$('st').value,basic:num('basic'),incr:effIncr(num('basic'),num('incr'),num('incp'),modeOf('incm','rp')),incfrom:$('incfrom').value,fal:num('fal'),halp:num('halp'),arate:num('arate'),adays:num('adays'),tdays:num('tdays'),bonus:modeOf('bonm','pct')==='pct'?num('bonus'):0,bonusAmt:modeOf('bonm','pct')==='rp'?num('bonr'):0,thr:num('thr'),meu:num('meu'),la:num('la'),cuts:dedData('cuts'),loans:dedData('lns')};
  let c;
  const salaryNow=salaryPeriodFromTimesheet($('tsm').value,$('tsy').value);
  let retro={amount:0,months:[],label:''};
@@ -2127,7 +2137,7 @@ $('fi').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
   const m=mapAttendance(src),pd=derivePeriod(src);
   if(pd){$('tsm').value=pd.mo;$('tsy').value=pd.y}
   ts.querySelectorAll('input').forEach(i=>{const v=m.rows[i.dataset.r][i.dataset.c];i.value=v===null?'':v});
-  $('adays').value=m.c95;$('tdays').value=m.c2105;
+  TF=m.flags;$('adays').value=m.c95;$('tdays').value=m.c2105;
   let del=0;if(pd){const pm2=pd.y*12+pd.mo;document.querySelectorAll('#cil .cr').forEach(r=>{const e=monthIdx(r.querySelector('.cm').value);if(e!==null&&e<pm2){r.remove();del++}})}
   $('savemsg').textContent=del?del+' expired installments were removed automatically. Click Save Data to save the changes.':'';render();
   }catch(err){alert('Failed to read file: '+err.message)}e.target.value=''};rd.readAsArrayBuffer(f)});
@@ -2177,7 +2187,7 @@ function modeOf(id,d){return $(id).value||d}
 function effIncr(b,r,p,m){return m==='pct'?Math.ceil((b||0)*(p||0)/100/1000-1e-9)*1000:(r||0)}
 function syncModes(){[['incm','rp','incrw','incpw'],['bonm','pct','bonrw','bonpw']].forEach(([id,d,rw,pw])=>{const m=modeOf(id,d);$(rw).hidden=m!=='rp';$(pw).hidden=m!=='pct';document.querySelectorAll('.seg[data-for="'+id+'"] button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.seg button');if(!b)return;const id=b.parentNode.dataset.for;$(id).value=b.dataset.m;$(id).dispatchEvent(new Event('input',{bubbles:true}))});
-function collect(){const o={};KEEP.forEach(i=>o[i]=$(i).classList.contains('mny')?parse($(i)):$(i).value);o.cil=cilData();o.cuts=dedData('cuts');o.lns=dedData('lns');o.ex=exData();o.ccl=$('ccl').value;o.ts=[...ts.querySelectorAll('input')].map(e=>e.value);o.use=[useData(0),useData(1)];o.calc=LAST;return o}
+function collect(){const o={};KEEP.forEach(i=>o[i]=$(i).classList.contains('mny')?parse($(i)):$(i).value);o.cil=cilData();o.cuts=dedData('cuts');o.lns=dedData('lns');o.ex=exData();o.ccl=$('ccl').value;o.ts=[...ts.querySelectorAll('input')].map(e=>e.value);o.use=[useData(0),useData(1)];o.tf=TF.slice();o.calc=LAST;return o}
 function normSnap(o){o=o||{};const n={...o};
  if(o.incr===undefined&&o.inc!==undefined)n.incr=Math.round((parseFloat(o.basic)||0)*(parseFloat(o.inc)||0)/100);
  n.cuts=o.cuts||[['BPJS','bpjs'],['JHT','jht'],['TKJP','tkjp'],['Deducted','ded'],['Lainnya','sp']].filter(([,k])=>parseFloat(o[k])>0).map(([k,key])=>({k,v:parseFloat(o[key])}));
@@ -2185,8 +2195,8 @@ function normSnap(o){o=o||{};const n={...o};
  const old={xsp:'Spare',xemas:'Cicilan Emas',xrumah:'Cicilan Rumah',xmobil:'Cicilan Mobil',xexp:'Expense',xexpr:'Expense Rumah',xbayi:'Expense Bayi'};
  n.ex=Array.isArray(o.ex)?o.ex.map(d=>({n:TC[d.n]||d.n,a:d.a})):(Object.keys(old).some(k=>o[k]!==undefined)?Object.keys(old).map(k=>({n:old[k],a:parseFloat(o[k])||0})):null);
  n.ccl=o.ccl?(TC[o.ccl]||o.ccl):'';n.cil=o.cil||[];n.ts=o.ts||[];n.use=o.use||[[],[]];return n}
-function resetForm(){document.querySelectorAll('.panel input,.panel select,.fin input').forEach(e=>{if(e.type!=='file')e.value=''});initFin();$('fal').value=17;$('halp').value=30;$('st').value='TK0'}
-function applySnap(o){if(!o)return;const n=normSnap(o);
+function resetForm(){TF=[];document.querySelectorAll('.panel input,.panel select,.fin input').forEach(e=>{if(e.type!=='file')e.value=''});initFin();$('fal').value=17;$('halp').value=30;$('st').value='TK0'}
+function applySnap(o){if(!o)return;const n=normSnap(o);TF=(n.tf||[]).slice();
  KEEP.forEach(i=>{if(n[i]!==undefined)$(i).value=$(i).classList.contains('mny')?fmtNum(n[i]):n[i]});
  if(n.ccl)$('ccl').value=n.ccl;
  n.cuts.forEach(d=>addDed('cuts',d));n.lns.forEach(d=>addDed('lns',d));
@@ -2210,7 +2220,7 @@ function switchTo(id){if(id===ST8.active){if(sumView){hideSummary();renderTabs()
  stash();ST8.active=id;hideSummary();resetForm();applySnap(cur().data);
  $('savemsg').textContent=dirty?'There are unsaved changes (Ctrl + S).':'';render();renderTabs();window.scrollTo(0,0)}
 function addSheet(){stash();const base=collect(),d={...base};
- d.ts=[];['adays','tdays','bonus','bonr','thr','meu','la','sav'].forEach(k=>d[k]='');d.use=[[],[]];d.calc=null;
+ d.ts=[];d.tf=[];['adays','tdays','bonus','bonr','thr','meu','la','sav'].forEach(k=>d[k]='');d.use=[[],[]];d.calc=null;
  const mm=parseInt(base.tsm),yy=parseInt(base.tsy);
  if(mm){d.tsm=String(mm%12+1);if(yy)d.tsy=String(mm===12?yy+1:yy)}
  // Jika sheet sebelumnya memiliki kenaikan basic (%), bulan berikutnya otomatis
@@ -2228,7 +2238,7 @@ async function deleteSheet(id){const i=ST8.sheets.findIndex(s=>s.id===id);if(i<0
  dirty=true;$('savemsg').textContent='There are unsaved changes (Ctrl + S).';tabSig='';renderTabs();if(sumView)renderSummary()}
 function pFromSnap(n){const g=k=>parseFloat(n[k])||0;
  const rows=Array.from({length:31},(_,i)=>[0,1,2,3].map(k=>{const v=n.ts[i*4+k];return(v===''||v==null)?null:+v}));
- return{rows,st:n.st||'TK0',basic:g('basic'),incr:effIncr(g('basic'),g('incr'),g('incp'),n.incm||'rp'),fal:g('fal'),halp:g('halp'),arate:g('arate'),adays:g('adays'),tdays:g('tdays'),bonus:(n.bonm||'pct')==='pct'?g('bonus'):0,bonusAmt:(n.bonm||'pct')==='rp'?g('bonr'):0,thr:g('thr'),meu:g('meu'),la:g('la'),cuts:n.cuts,loans:n.lns}}
+ return{rows,flags:n.tf||[],st:n.st||'TK0',basic:g('basic'),incr:effIncr(g('basic'),g('incr'),g('incp'),n.incm||'rp'),fal:g('fal'),halp:g('halp'),arate:g('arate'),adays:g('adays'),tdays:g('tdays'),bonus:(n.bonm||'pct')==='pct'?g('bonus'):0,bonusAmt:(n.bonm||'pct')==='rp'?g('bonr'):0,thr:g('thr'),meu:g('meu'),la:g('la'),cuts:n.cuts,loans:n.lns}}
 
 function salaryPeriodFromTimesheet(mm,yy){
  const m=parseInt(mm),y=parseInt(yy);
@@ -2487,6 +2497,8 @@ if(!window.showSaveFilePicker)document.documentElement.classList.add('nofp');
  window.ask=m=>open(m,{});window.askText=(m,d)=>open(m,{input:d||''});window.alert=m=>{open(String(m),{alert:1})}})();
 document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;if(b.classList.contains('on'))return;try{if(typeof saveData==='function')saveData()}catch(e){}try{localStorage.setItem('sc_lang',l)}catch(e){}location.reload()}));
 (function(){const bt=document.getElementById('thm');if(!bt)return;const L={auto:'Theme: auto',dark:'Theme: dark',light:'Theme: light'};function cur(){return document.documentElement.getAttribute('data-theme')||'auto'}function lab(){const c=cur();bt.title=L[c];bt.setAttribute('aria-label',L[c]);bt.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+({dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'})[c]+'</svg>'}lab();bt.addEventListener('click',()=>{const n={auto:'dark',dark:'light',light:'auto'}[cur()];if(n==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);try{if(n==='auto')localStorage.removeItem('sc_theme');else localStorage.setItem('sc_theme',n)}catch(e){}lab()})})();
+
+ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.dataset.r:undefined;if(r!==undefined&&TF[r])TF[r]=''});
 /* ===== Rev 2.0.0 UI layer ===== */
 (function(){
  const g=id=>document.getElementById(id),Q=(s,r)=>[...(r||document).querySelectorAll(s)];
