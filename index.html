@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a8a74"><title>Perhitungan Gaji Rev 2.0.0</title><style id="bootcss">html{background:#f2f5f6}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#0e1418}}html[data-theme=dark]{background:#0e1418}#boot{position:fixed;inset:0;display:grid;place-items:center}#boot i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 18px system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#5b97a4,#6b7cb3);animation:bp .9s ease-in-out infinite alternate}@keyframes bp{to{opacity:.5;transform:scale(.92)}}</style><script>try{var t=localStorage.getItem("sc_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body><div id="boot"><i>Rp</i></div>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a8a74"><title>Perhitungan Gaji Rev 2.0.0</title><style id="bootcss">html{background:#f2f5f6}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#0e1418}}html[data-theme=dark]{background:#0e1418}#boot{position:fixed;inset:0;display:grid;place-items:center}#boot i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 18px system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#5b97a4,#6b7cb3);animation:bp .9s ease-in-out infinite alternate}@keyframes bp{to{opacity:.5;transform:scale(.92)}}</style><script>try{var t=localStorage.getItem("sc_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body><div id="boot"><i>Rp</i></div>
 <script type="text/plain" id="src-id"><!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0a8a74">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0a8a74">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;"><title>Perhitungan Gaji Rev 2.0.0</title>
 
 <style>
@@ -631,6 +631,45 @@ button:active:not(:disabled){transform:scale(.97)}
  .step .sgrow:has(#ccl) #ccl{min-width:0}
  .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
 }
+
+/* ---- phone v3: calmer type scale, text fields full width ---- */
+@media screen and (max-width:560px){
+ .step input:not([type=checkbox]):not([type=hidden]),.step select{font-size:15px!important;padding:9px 10px!important}
+ .step .rp input{font-size:14.5px!important}
+ .step label{font-size:11.5px}
+ .step .g>label:has(#nama),.step .g>label:has(#co){grid-column:1/-1}
+ .step .g>label:has(#per),.step .g>label:has(#st){min-width:0}
+ .slip,.bill{font-size:12px}
+ .sn{font-size:12px}
+ .step .g>label:has(#st){grid-column:1/-1}
+ .hl-num,.hero .hl-num{font-size:clamp(26px,8.4vw,32px)!important}
+ .dhero h2{font-size:clamp(21px,6.4vw,25px)!important}
+ .dhero p{font-size:12.5px}
+ .step h2{font-size:17.5px}
+ .dhero{grid-template-columns:minmax(0,1fr)!important}.dhero>*,.dside,.dside>*{min-width:0;max-width:100%}.dside{width:100%;box-sizing:border-box}.dnum{font-size:clamp(22px,7.6vw,30px)!important;overflow-wrap:anywhere}.dchips span{white-space:normal;max-width:100%}.dhero p,.dhero h2{overflow-wrap:anywhere}
+}
+
+/* ---- all screens: cards never clip numbers ---- */
+.step .proj{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;gap:8px}
+.step .proj div{min-width:0;overflow:visible!important}
+.step .proj b,.step .proj small{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;font-size:11.5px}
+.step .ur,.step .er,.step .pr{grid-template-columns:minmax(0,1fr) minmax(128px,46%) 26px!important;gap:8px 6px}
+@media(min-width:701px){.step .cr,.step .ch{grid-template-columns:minmax(0,1.5fr) minmax(124px,1fr) minmax(130px,150px) 28px!important}}
+@media(max-width:700px){.step .cr{grid-template-columns:minmax(0,1fr) minmax(128px,44%) 28px!important;gap:8px 6px}.step .cr .cm{grid-column:1/3}}
+.step .rp input{padding-left:36px!important;padding-right:8px!important;min-width:0}
+.step .ib .rp input{padding-left:13px!important}
+#dash em,.dkpi em{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.donutcenter{font-size:14px!important}.donutlabel{font-size:9.5px!important}
+.dins{align-items:stretch!important}.dins li{height:auto}
+.slip table.id td:nth-child(3){padding-left:14px}
+
+.hero #k_s{color:#ffe3de!important;text-shadow:0 2px 14px rgba(20,30,50,.28)}
+@media screen and (max-width:340px){.slip{padding:14px 10px!important}.slip .net span:last-child{font-size:19px!important}.slip table,.slip .row{font-size:11px}.slip .id td:nth-child(odd){width:auto!important}.slip .two,.slip .tot{gap:10px}}
+.step .rp input:not([type=checkbox]):not([type=hidden]){padding-left:29px!important;padding-right:6px!important}
+.step .ib .rp input:not([type=checkbox]):not([type=hidden]){padding-left:13px!important}
+.step .pcw input:not([type=checkbox]):not([type=hidden]){padding-left:12px!important;padding-right:26px!important}
+
+@media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Perhitungan Gaji</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
@@ -1316,7 +1355,7 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
 <@@/script></body></html>
 </script>
 <script type="text/plain" id="src-en"><!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0a8a74">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0a8a74">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;"><title>Salary Calculation Rev 2.0.0</title>
 
 <style>
@@ -1946,6 +1985,45 @@ button:active:not(:disabled){transform:scale(.97)}
  .step .sgrow:has(#ccl) #ccl{min-width:0}
  .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
 }
+
+/* ---- phone v3: calmer type scale, text fields full width ---- */
+@media screen and (max-width:560px){
+ .step input:not([type=checkbox]):not([type=hidden]),.step select{font-size:15px!important;padding:9px 10px!important}
+ .step .rp input{font-size:14.5px!important}
+ .step label{font-size:11.5px}
+ .step .g>label:has(#nama),.step .g>label:has(#co){grid-column:1/-1}
+ .step .g>label:has(#per),.step .g>label:has(#st){min-width:0}
+ .slip,.bill{font-size:12px}
+ .sn{font-size:12px}
+ .step .g>label:has(#st){grid-column:1/-1}
+ .hl-num,.hero .hl-num{font-size:clamp(26px,8.4vw,32px)!important}
+ .dhero h2{font-size:clamp(21px,6.4vw,25px)!important}
+ .dhero p{font-size:12.5px}
+ .step h2{font-size:17.5px}
+ .dhero{grid-template-columns:minmax(0,1fr)!important}.dhero>*,.dside,.dside>*{min-width:0;max-width:100%}.dside{width:100%;box-sizing:border-box}.dnum{font-size:clamp(22px,7.6vw,30px)!important;overflow-wrap:anywhere}.dchips span{white-space:normal;max-width:100%}.dhero p,.dhero h2{overflow-wrap:anywhere}
+}
+
+/* ---- all screens: cards never clip numbers ---- */
+.step .proj{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;gap:8px}
+.step .proj div{min-width:0;overflow:visible!important}
+.step .proj b,.step .proj small{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;font-size:11.5px}
+.step .ur,.step .er,.step .pr{grid-template-columns:minmax(0,1fr) minmax(128px,46%) 26px!important;gap:8px 6px}
+@media(min-width:701px){.step .cr,.step .ch{grid-template-columns:minmax(0,1.5fr) minmax(124px,1fr) minmax(130px,150px) 28px!important}}
+@media(max-width:700px){.step .cr{grid-template-columns:minmax(0,1fr) minmax(128px,44%) 28px!important;gap:8px 6px}.step .cr .cm{grid-column:1/3}}
+.step .rp input{padding-left:36px!important;padding-right:8px!important;min-width:0}
+.step .ib .rp input{padding-left:13px!important}
+#dash em,.dkpi em{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.donutcenter{font-size:14px!important}.donutlabel{font-size:9.5px!important}
+.dins{align-items:stretch!important}.dins li{height:auto}
+.slip table.id td:nth-child(3){padding-left:14px}
+
+.hero #k_s{color:#ffe3de!important;text-shadow:0 2px 14px rgba(20,30,50,.28)}
+@media screen and (max-width:340px){.slip{padding:14px 10px!important}.slip .net span:last-child{font-size:19px!important}.slip table,.slip .row{font-size:11px}.slip .id td:nth-child(odd){width:auto!important}.slip .two,.slip .tot{gap:10px}}
+.step .rp input:not([type=checkbox]):not([type=hidden]){padding-left:29px!important;padding-right:6px!important}
+.step .ib .rp input:not([type=checkbox]):not([type=hidden]){padding-left:13px!important}
+.step .pcw input:not([type=checkbox]):not([type=hidden]){padding-left:12px!important;padding-right:26px!important}
+
+@media screen and (max-width:420px){.step .rp input:not([type=checkbox]):not([type=hidden]){font-size:14px!important;letter-spacing:-.3px}.step .rp::before{left:7px;font-size:10.5px}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
