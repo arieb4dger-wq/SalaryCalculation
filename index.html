@@ -288,7 +288,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dkpi .spk{flex:1;min-height:34px;height:auto}.dkpi{display:flex!important;flex-direction:column}.dkpi b{display:block}
 input,select,textarea{color:var(--ink)}select option{background:var(--card);color:var(--ink)}
 @media(max-width:700px){.thm{width:34px;height:30px}}
-.c-cto{background:transparent!important;border:1px dashed var(--mut)!important}.ts td.tr{text-align:center;color:var(--acc);font-size:.9em;font-variant-numeric:tabular-nums}/* ===== Rev 2.0.0 — new layout, motion, theme ===== */
+.c-cto{background:transparent!important;border:1px dashed var(--mut)!important}.ts td.tr{text-align:center;color:var(--acc);font-size:.9em;font-variant-numeric:tabular-nums}.sgrow #ccl.fixlbl{flex:1 1 auto;width:auto!important;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0;font:inherit!important;color:var(--mut);pointer-events:none;text-overflow:ellipsis;cursor:default;opacity:1;-webkit-text-fill-color:currentColor}/* ===== Rev 2.0.0 — new layout, motion, theme ===== */
 @keyframes drift{to{transform:translate3d(70px,46px,0) scale(1.18)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(207,238,233,.65)}70%{box-shadow:0 0 0 9px rgba(207,238,233,0)}100%{box-shadow:0 0 0 0 rgba(207,238,233,0)}}
 @keyframes stepin{from{opacity:0;transform:translateY(6px)}}
@@ -624,11 +624,7 @@ button:active:not(:disabled){transform:scale(.97)}
  .step .rp::before{left:8px;font-size:11px}
  .step .ib .rp input{padding-left:13px!important}
  .step .cn,.step .un,.step .en,.step .pn{font-size:14px!important;min-width:0;text-overflow:ellipsis}
- .step .sgrow:has(#ccl){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
- .step .sgrow:has(#ccl) #ccl{grid-column:1/-1;font-size:13px!important;order:2}
- .step .sgrow:has(#ccl) b{white-space:nowrap}
  .step .ib{display:flex!important;flex-wrap:wrap;gap:6px}.step .ib .seg{flex:1 1 100%}.step .ib>.rp,.step .ib>.pcw{flex:1 1 100%;width:100%;min-width:0}
- .step .sgrow:has(#ccl) #ccl{min-width:0}
  .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
 }
 
@@ -696,7 +692,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <div class="fin"><section class="step" data-step="5"><div class="sh2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h2>Pengeluaran</h2><p>Ke mana penghasilan bersih mengalir, dan berapa yang ditabung.</p></div></div><h4 class="gt">Sisa Gaji</h4>
 <div class="sgrow"><span>Penghasilan Bersih</span><b id="f_net">Rp 0</b></div>
 
-<div class="sgrow"><input id="ccl" aria-label="Keterangan kartu kredit"><b id="f_cc">Rp 0</b></div>
+<div class="sgrow"><input id="ccl" class="fixlbl" value="Kartu Kredit" readonly tabindex="-1" aria-label="Kartu Kredit"><b id="f_cc">Rp 0</b></div>
 <div id="exp"></div><button class="b add" onclick="addEx()">+ Tambah Pengeluaran</button>
 
 <div class="sgrow"><span>Total Pengeluaran</span><b id="f_out">Rp 0</b></div>
@@ -843,7 +839,7 @@ function stLabel(v){return String(v||'').replace(/^(TK|K)(I?)(\d)$/,(m,a,i,d)=>a
 function line(l,v){return '<div class="row"><span>'+esc(l)+'</span><span>'+rp(v)+'</span></div>'}
 function tsText(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);return m?BLN[m-1]+(y?' '+y:''):'-'}
 function updatePer(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);$('per').value=m?BLN[m%12]+(y?' '+(m===12?y+1:y):''):''}
-function render(){syncModes();updatePer();renderTabs();
+function render(){$('ccl').value='Kartu Kredit';syncModes();updatePer();renderTabs();
  const rows=DEF.map(()=>[null,null,null,null]);
  ts.querySelectorAll('input[data-c]').forEach(e=>{rows[e.dataset.r][e.dataset.c]=e.value===''?null:+e.value});
   ts.querySelectorAll('input[data-tr]').forEach(e=>{const q=e.dataset.tr.split(':');(TR[q[0]]=TR[q[0]]||['',''])[q[1]]=e.value});
@@ -1642,7 +1638,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dkpi .spk{flex:1;min-height:34px;height:auto}.dkpi{display:flex!important;flex-direction:column}.dkpi b{display:block}
 input,select,textarea{color:var(--ink)}select option{background:var(--card);color:var(--ink)}
 @media(max-width:700px){.thm{width:34px;height:30px}}
-.c-cto{background:transparent!important;border:1px dashed var(--mut)!important}.ts td.tr{text-align:center;color:var(--acc);font-size:.9em;font-variant-numeric:tabular-nums}/* ===== Rev 2.0.0 — new layout, motion, theme ===== */
+.c-cto{background:transparent!important;border:1px dashed var(--mut)!important}.ts td.tr{text-align:center;color:var(--acc);font-size:.9em;font-variant-numeric:tabular-nums}.sgrow #ccl.fixlbl{flex:1 1 auto;width:auto!important;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0;font:inherit!important;color:var(--mut);pointer-events:none;text-overflow:ellipsis;cursor:default;opacity:1;-webkit-text-fill-color:currentColor}/* ===== Rev 2.0.0 — new layout, motion, theme ===== */
 @keyframes drift{to{transform:translate3d(70px,46px,0) scale(1.18)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(207,238,233,.65)}70%{box-shadow:0 0 0 9px rgba(207,238,233,0)}100%{box-shadow:0 0 0 0 rgba(207,238,233,0)}}
 @keyframes stepin{from{opacity:0;transform:translateY(6px)}}
@@ -1978,11 +1974,7 @@ button:active:not(:disabled){transform:scale(.97)}
  .step .rp::before{left:8px;font-size:11px}
  .step .ib .rp input{padding-left:13px!important}
  .step .cn,.step .un,.step .en,.step .pn{font-size:14px!important;min-width:0;text-overflow:ellipsis}
- .step .sgrow:has(#ccl){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
- .step .sgrow:has(#ccl) #ccl{grid-column:1/-1;font-size:13px!important;order:2}
- .step .sgrow:has(#ccl) b{white-space:nowrap}
  .step .ib{display:flex!important;flex-wrap:wrap;gap:6px}.step .ib .seg{flex:1 1 100%}.step .ib>.rp,.step .ib>.pcw{flex:1 1 100%;width:100%;min-width:0}
- .step .sgrow:has(#ccl) #ccl{min-width:0}
  .step .proj{grid-template-columns:1fr 1fr!important}.step .proj div{overflow:visible!important}.step .proj div *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important}
 }
 
@@ -2050,7 +2042,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <div class="fin"><section class="step" data-step="5"><div class="sh2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h2>Expenses</h2><p>Where your net income goes, and what you save.</p></div></div><h4 class="gt">Salary Balance</h4>
 <div class="sgrow"><span>Net Income</span><b id="f_net">Rp 0</b></div>
 
-<div class="sgrow"><input id="ccl" aria-label="Keterangan kartu kredit"><b id="f_cc">Rp 0</b></div>
+<div class="sgrow"><input id="ccl" class="fixlbl" value="Credit Card" readonly tabindex="-1" aria-label="Credit Card"><b id="f_cc">Rp 0</b></div>
 <div id="exp"></div><button class="b add" onclick="addEx()">+ Add Expense</button>
 
 <div class="sgrow"><span>Total Expenses</span><b id="f_out">Rp 0</b></div>
@@ -2197,7 +2189,7 @@ function stLabel(v){return String(v||'').replace(/^(TK|K)(I?)(\d)$/,(m,a,i,d)=>a
 function line(l,v){return '<div class="row"><span>'+esc(l)+'</span><span>'+rp(v)+'</span></div>'}
 function tsText(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);return m?BLN[m-1]+(y?' '+y:''):'-'}
 function updatePer(){const m=parseInt($('tsm').value),y=parseInt($('tsy').value);$('per').value=m?BLN[m%12]+(y?' '+(m===12?y+1:y):''):''}
-function render(){syncModes();updatePer();renderTabs();
+function render(){$('ccl').value='Credit Card';syncModes();updatePer();renderTabs();
  const rows=DEF.map(()=>[null,null,null,null]);
  ts.querySelectorAll('input[data-c]').forEach(e=>{rows[e.dataset.r][e.dataset.c]=e.value===''?null:+e.value});
   ts.querySelectorAll('input[data-tr]').forEach(e=>{const q=e.dataset.tr.split(':');(TR[q[0]]=TR[q[0]]||['',''])[q[1]]=e.value});
