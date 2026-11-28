@@ -612,6 +612,7 @@ button:active:not(:disabled){transform:scale(.97)}
 
 @media screen and (max-width:560px){.top .sav{flex:none;white-space:nowrap}.top-r{min-width:0}}
 @media screen and (max-width:374px){.langsw button{padding:7px 7px}.top .sav{padding:0 9px}.top-r{gap:4px}}
+@media screen and (max-width:900px){.tabs{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Perhitungan Gaji</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id" class="on">ID</button><button type="button" data-lang="en">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Simpan Data (Ctrl + S)" onclick="saveData()">Simpan Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Aksi" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Unggah Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Cetak / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Hapus Data</button><p class="note">Klik <b>Simpan Data</b> (atau Ctrl + S) untuk menyimpan semua lembar di browser ini. Setiap bulan memiliki lembar sendiri pada tab di bagian bawah. <a href="#" onclick="resetSaved();return false">Hapus Semua Data Tersimpan</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
@@ -1278,6 +1279,12 @@ document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click
  function trim(){const m=matchMedia('(max-width:560px)').matches;ids.forEach(i=>{const e=g(i);if(!e)return;const t=e.textContent;if(m){if(/^\s*Rp\s/.test(t))e.textContent=t.replace(/^\s*Rp\s*/,'')}else if(!/Rp/.test(t)&&t.trim()){e.textContent='Rp '+t.trim()}})}
  ids.forEach(i=>{const e=g(i);if(e)new MutationObserver(trim).observe(e,{childList:true,characterData:true,subtree:true})});
  addEventListener('resize',trim);trim()})();
+
+(function(){const TB=document.getElementById('tabs'),mq=matchMedia('(max-width:900px)');if(!TB)return;
+ function place(){const slot=document.querySelector('.top-in');if(!slot)return;
+  if(mq.matches){if(TB.parentNode!==document.body)document.body.appendChild(TB)}
+  else if(TB.parentNode!==slot)slot.insertBefore(TB,slot.querySelector('.top-r'))}
+ place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place))})();
 <@@/script></body></html>
 </script>
 <script type="text/plain" id="src-en"><!DOCTYPE html>
@@ -1892,6 +1899,7 @@ button:active:not(:disabled){transform:scale(.97)}
 
 @media screen and (max-width:560px){.top .sav{flex:none;white-space:nowrap}.top-r{min-width:0}}
 @media screen and (max-width:374px){.langsw button{padding:7px 7px}.top .sav{padding:0 9px}.top-r{gap:4px}}
+@media screen and (max-width:900px){.tabs{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}}
 </style><script>try{var _t=localStorage.getItem('sc_theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t)}catch(e){}<@@/script></head><body>
 <header class="top no-print"><div class="top-in"><a class="logo" href="#" onclick="return false"><span class="mark">Rp</span><span class="lt"><b>Salary Calculation</b><i>Rev 2.0.0</i></span></a><nav class="tabs" id="tabs" aria-label="Sheet"></nav><div class="top-r"><span class="mini" id="mini"><u></u><b id="mini_v"></b></span><div id="savemsg" role="status"></div><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en" class="on">EN</button></div><button type="button" class="thm" id="thm" aria-label="Theme" title="Theme"></button><button class="b sav" title="Save Data (Ctrl + S)" onclick="saveData()">Save Data</button><div class="menu" id="menu"><button type="button" class="b mbtn" id="mbtn" aria-label="Actions" aria-haspopup="true">⋯</button><div class="mpop" id="mpop"><button type="button" class="mi" onclick="document.getElementById('fi').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload Timesheet</button><button type="button" class="mi" onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print / PDF</button><button type="button" class="mi dng" onclick="clearAll()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete Data</button><p class="note">Click <b>Save Data</b> (or Ctrl + S) to save all sheets in this browser. Each month has its own sheet in the tabs at the bottom. <a href="#" onclick="resetSaved();return false">Delete All Saved Data</a></p></div></div></div></div></header>
 <input type="file" id="fi" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1">
@@ -2558,6 +2566,12 @@ document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click
  function trim(){const m=matchMedia('(max-width:560px)').matches;ids.forEach(i=>{const e=g(i);if(!e)return;const t=e.textContent;if(m){if(/^\s*Rp\s/.test(t))e.textContent=t.replace(/^\s*Rp\s*/,'')}else if(!/Rp/.test(t)&&t.trim()){e.textContent='Rp '+t.trim()}})}
  ids.forEach(i=>{const e=g(i);if(e)new MutationObserver(trim).observe(e,{childList:true,characterData:true,subtree:true})});
  addEventListener('resize',trim);trim()})();
+
+(function(){const TB=document.getElementById('tabs'),mq=matchMedia('(max-width:900px)');if(!TB)return;
+ function place(){const slot=document.querySelector('.top-in');if(!slot)return;
+  if(mq.matches){if(TB.parentNode!==document.body)document.body.appendChild(TB)}
+  else if(TB.parentNode!==slot)slot.insertBefore(TB,slot.querySelector('.top-r'))}
+ place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place))})();
 <@@/script></body></html>
 </script>
 <script>(function(){var l='id';try{if(localStorage.getItem('sc_lang')==='en')l='en'}catch(e){}['boot','bootcss'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});var h=document.getElementById('src-'+l).textContent.split('<@@/script').join('</script').split('<@@!--').join('<!--');document.open();document.write(h);document.close();document.title=(l==='en'?'Salary Calculation':'Perhitungan Gaji')+' Rev 2.0.0'})();</script>
