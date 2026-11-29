@@ -702,6 +702,11 @@ body.sumv #menu{display:none!important}
  [data-needrp]::before{content:'Rp '}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+@media print{
+ html.rot,html.rot body{width:210mm!important;height:297mm!important;overflow:hidden!important}
+ html.rot .app,html.rot .work{position:relative!important;width:210mm!important;height:297mm!important;overflow:hidden!important}
+ html.rot .main{position:absolute!important;left:0!important;top:0!important;width:297mm!important;height:210mm!important;transform-origin:0 0!important;transform:translateX(210mm) rotate(90deg)!important}
+}
 @media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
 html.pm body>header,html.pm .top,html.pm .topbar,html.pm .hero,html.pm .hint,html.pm .studio,html.pm .pvhead,html.pm .bkbar,html.pm #summary,html.pm #tabs,html.pm .tabs,html.pm .dock,html.pm .panel,html.pm .fin,html.pm .mpop,html.pm .menu,html.pm .aurora,html.pm .stepnav,html.pm .no-print,html.pm #boot,html.pm .toast,html.pm #dlg{display:none!important}
 html.pm .app,html.pm .work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
@@ -1340,9 +1345,10 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
  function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
  function rp(){['n1','n2','n3','n4','nT'].forEach(i=>{const e=document.getElementById(i);if(e&&e.textContent.trim()&&!/Rp/.test(e.textContent))e.setAttribute('data-needrp','1')})}
  function unrp(){document.querySelectorAll('[data-needrp]').forEach(e=>e.removeAttribute('data-needrp'))}
- function toLight(){if(on)return;on=true;rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
- function back(){if(!on)return;on=false;unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
- window.printNow=function(){toLight();try{window.print()}finally{setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function toLight(){if(on)return;on=true;if(IOS)H.classList.add('rot');rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;H.classList.remove('rot');unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ window.printNow=function(){toLight();let t0=Date.now();try{window.print()}finally{if(IOS){const g=()=>{if(on&&Date.now()-t0>2500){['touchstart','pointerdown','keydown'].forEach(k=>removeEventListener(k,g,true));back()}};['touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,g,true));setTimeout(()=>{if(on)back()},120000)}else setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
  try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
 })();
 /* ===== Rev 2.0.0 UI layer ===== */
@@ -2134,6 +2140,11 @@ body.sumv #menu{display:none!important}
  [data-needrp]::before{content:'Rp '}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+@media print{
+ html.rot,html.rot body{width:210mm!important;height:297mm!important;overflow:hidden!important}
+ html.rot .app,html.rot .work{position:relative!important;width:210mm!important;height:297mm!important;overflow:hidden!important}
+ html.rot .main{position:absolute!important;left:0!important;top:0!important;width:297mm!important;height:210mm!important;transform-origin:0 0!important;transform:translateX(210mm) rotate(90deg)!important}
+}
 @media screen{html.pm html,html.pm body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
 html.pm body>header,html.pm .top,html.pm .topbar,html.pm .hero,html.pm .hint,html.pm .studio,html.pm .pvhead,html.pm .bkbar,html.pm #summary,html.pm #tabs,html.pm .tabs,html.pm .dock,html.pm .panel,html.pm .fin,html.pm .mpop,html.pm .menu,html.pm .aurora,html.pm .stepnav,html.pm .no-print,html.pm #boot,html.pm .toast,html.pm #dlg{display:none!important}
 html.pm .app,html.pm .work{display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:visible!important;position:static!important;zoom:1!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
@@ -2772,9 +2783,10 @@ ts.addEventListener('input',e=>{const r=e.target&&e.target.dataset?e.target.data
  function unfit(){document.querySelectorAll('.slip,.bill').forEach(e=>['zoom','width','height'].forEach(k=>e.style.removeProperty(k)))}
  function rp(){['n1','n2','n3','n4','nT'].forEach(i=>{const e=document.getElementById(i);if(e&&e.textContent.trim()&&!/Rp/.test(e.textContent))e.setAttribute('data-needrp','1')})}
  function unrp(){document.querySelectorAll('[data-needrp]').forEach(e=>e.removeAttribute('data-needrp'))}
- function toLight(){if(on)return;on=true;rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
- function back(){if(!on)return;on=false;unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
- window.printNow=function(){toLight();try{window.print()}finally{setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
+ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function toLight(){if(on)return;on=true;if(IOS)H.classList.add('rot');rp();saved=H.getAttribute('data-theme');H.setAttribute('data-theme','light');try{fit()}catch(e){}}
+ function back(){if(!on)return;on=false;H.classList.remove('rot');unrp();if(saved===null)H.removeAttribute('data-theme');else H.setAttribute('data-theme',saved);unfit()}
+ window.printNow=function(){toLight();let t0=Date.now();try{window.print()}finally{if(IOS){const g=()=>{if(on&&Date.now()-t0>2500){['touchstart','pointerdown','keydown'].forEach(k=>removeEventListener(k,g,true));back()}};['touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,g,true));setTimeout(()=>{if(on)back()},120000)}else setTimeout(()=>{if(on)back()},3000)}};addEventListener('beforeprint',toLight);addEventListener('afterprint',back);
  try{const m=matchMedia('print');const f=e=>e.matches?toLight():back();m.addEventListener?m.addEventListener('change',f):m.addListener(f)}catch(e){}
 })();
 /* ===== Rev 2.0.0 UI layer ===== */
